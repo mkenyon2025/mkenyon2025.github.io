@@ -20,8 +20,10 @@
     <nav aria-label="Main">
       <ul>
         <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="#strategy">Strategy</a></li>
         <li><a href="#role">My role</a></li>
         <li><a href="#results">Results</a></li>
+        <li><a href="#math">Math</a></li>
         <li><a href="#learned">What I learned</a></li>
       </ul>
     </nav>
@@ -36,6 +38,25 @@
       <h1>Kalshi Weather Market Paper-Trading Bot</h1>
       <p class="lede">The bot combines weather forecasts with market prices to decide when an outcome looks overpriced. It trades fake money only.</p>
     </div>
+
+    <section id="strategy" aria-labelledby="strat-h">
+      <h2 id="strat-h">How the strategy works</h2>
+      <p class="sec-note">Kalshi runs markets on each day’s high temperature. Each one asks a yes-or-no question, such as whether the high will land in a certain range. A contract pays $1 if the answer turns out right and $0 if not, so its price works like a probability: 20 cents means the market sees about a 20% chance.</p>
+      <p class="sec-note"><strong>The idea:</strong> when a temperature range looks overpriced, bet that it will not happen. Most of these bets win a little, and a few lose a lot.</p>
+      <ol class="pipeline">
+        <li><h3>Forecast the high</h3><p>Combine five weather models for seven US cities. Each model is corrected for its recent bias and weighted by its recent accuracy, using only days that have already settled.</p></li>
+        <li><h3>Turn it into a probability</h3><p>Estimate the chance of each temperature range, then blend that with the market’s own price. The blend is refit every month on earlier days only.</p></li>
+        <li><h3>Look for overpriced ranges</h3><p>Check three times per market: 1pm the day before, then 1am and 9am on the day. Keep only ranges priced from 5 to 60 cents that look overpriced by more than 2 cents.</p></li>
+        <li><h3>Offer a price and wait</h3><p>Offer to bet against the range instead of paying the going price right away. The offer lasts 8 hours. In testing, it counted as filled only if a later trade went past its price.</p></li>
+        <li><h3>Hold to the end</h3><p>Every bet is held until the market settles. The live paper account risks at most 2% of its balance on one bet and 10% on one city in a day.</p></li>
+      </ol>
+
+      <h3 style="margin-top: 32px">A made-up example</h3>
+      <p class="sec-note">A range is priced at 20 cents, but the bot estimates a 16% chance. Betting against it costs 80 cents. If the high lands outside the range, the bet makes 20 cents. If it lands inside, the bet loses 80 cents. If the 16% is right, the average gain is 4 cents per contract.</p>
+
+      <h3>Does the model help?</h3>
+      <p class="sec-note">In the final test, 83.4% of bets won, but at these prices 82.3% was needed just to break even. Making the same kind of offer on every range in that 5 to 60 cent band, with no model, lost 1.29% per dollar staked. That comparison was calculated after the final test. Most of the information is already in the market price: adding the weather forecast made the probability estimates only slightly better.</p>
+    </section>
 
     <section id="role" aria-labelledby="role-h">
       <h2 id="role-h">Why I built it, and who did what</h2>
@@ -86,6 +107,35 @@
         <svg class="chart chart-n" viewBox="0 0 340 172" role="img" aria-label="Dot plot with 95 percent ranges. The main candidate returned plus 0.66 percent with a range that spans zero. The second candidate returned plus 1.29 percent with a range just above zero."><line x1="20.0" y1="6.0" x2="20.0" y2="142.0" stroke="#e4e4e7" stroke-width="1"/><text x="20.0" y="162.0" text-anchor="middle" fill="#475569" font-weight="400" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke">−2%</text><line x1="79.6" y1="6.0" x2="79.6" y2="142.0" stroke="#e4e4e7" stroke-width="1"/><text x="79.6" y="162.0" text-anchor="middle" fill="#475569" font-weight="400" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke">−1%</text><line x1="139.2" y1="6.0" x2="139.2" y2="142.0" stroke="#94a3b8" stroke-width="1"/><text x="139.2" y="162.0" text-anchor="middle" fill="#475569" font-weight="400" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke">0%</text><line x1="198.8" y1="6.0" x2="198.8" y2="142.0" stroke="#e4e4e7" stroke-width="1"/><text x="198.8" y="162.0" text-anchor="middle" fill="#475569" font-weight="400" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke">+1%</text><line x1="258.4" y1="6.0" x2="258.4" y2="142.0" stroke="#e4e4e7" stroke-width="1"/><text x="258.4" y="162.0" text-anchor="middle" fill="#475569" font-weight="400" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke">+2%</text><line x1="318.0" y1="6.0" x2="318.0" y2="142.0" stroke="#e4e4e7" stroke-width="1"/><text x="318.0" y="162.0" text-anchor="middle" fill="#475569" font-weight="400" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke">+3%</text><text x="20.0" y="26.0" text-anchor="start" fill="#09090b" font-weight="600" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke">Main candidate: did not pass</text><line x1="39.1" y1="56.0" x2="318.0" y2="56.0" stroke="#475569" stroke-width="2"/><line x1="39.1" y1="51.0" x2="39.1" y2="61.0" stroke="#475569" stroke-width="2"/><line x1="318.0" y1="51.0" x2="318.0" y2="61.0" stroke="#475569" stroke-width="2"/><circle cx="178.5" cy="56" r="6" fill="#475569" stroke="#fff" stroke-width="2"/><text x="178.5" y="44.0" text-anchor="middle" fill="#09090b" font-weight="600" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke">+0.66%</text><text x="20.0" y="92.0" text-anchor="start" fill="#09090b" font-weight="600" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke">Second candidate: passed</text><line x1="155.1" y1="122.0" x2="276.5" y2="122.0" stroke="#2563eb" stroke-width="2"/><line x1="155.1" y1="117.0" x2="155.1" y2="127.0" stroke="#2563eb" stroke-width="2"/><line x1="276.5" y1="117.0" x2="276.5" y2="127.0" stroke="#2563eb" stroke-width="2"/><circle cx="215.8" cy="122" r="6" fill="#2563eb" stroke="#fff" stroke-width="2"/><text x="215.8" y="110.0" text-anchor="middle" fill="#09090b" font-weight="600" font-size="13" stroke="#fff" stroke-width="4" paint-order="stroke">+1.29%</text></svg>
         <figcaption>Passing required a positive return with t of at least 2. The main candidate had t = 0.55, which is inconclusive. The ranges overlap, so this does not prove the second strategy is better, and testing two gave two chances to pass. The ranges also do not account for the roughly 60 variations tried on earlier data.</figcaption>
       </figure>
+    </section>
+
+    <section id="math" aria-labelledby="math-h">
+      <h2 id="math-h">The math</h2>
+      <p class="sec-note">These are the equations behind the five steps above, in the order the bot uses them.</p>
+      <h3 class="eq-h">1. Combine the forecasts</h3>
+      <p class="sec-note">Each weather model <var>i</var> gives a high temperature <var>x</var><sub><var>i</var></sub>. The bot adds back that model’s recent average error <var>b</var><sub><var>i</var></sub>, then takes a weighted average:</p>
+      <div class="eq" tabindex="0" role="group" aria-label="Equation"><math display="block"><mrow><mi>μ</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>a</mi><mrow><mi>i</mi></mrow></msub><mrow><mo>(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mo>+</mo><msub><mi>b</mi><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow><mo>,</mo><mspace width="1.2em"/><msub><mi>a</mi><mrow><mi>i</mi></mrow></msub><mo>∝</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>v</mi><mrow><mi>i</mi></mrow></msub></mrow></mfrac></mrow></math></div>
+      <p class="sec-note"><var>v</var><sub><var>i</var></sub> is the variance of the model’s recent errors, with a floor so that no model dominates. Recent days count more: a day’s weight halves every 30 days.</p>
+      <h3 class="eq-h">2. Turn the forecast into a probability</h3>
+      <p class="sec-note">For a range from <var>L</var> to <var>U</var> degrees, the model’s probability <var>q</var> is the area under a bell-shaped curve centered on <var>μ</var>. The half degrees are there because highs are reported as whole numbers.</p>
+      <div class="eq" tabindex="0" role="group" aria-label="Equation"><math display="block"><mrow><mi>q</mi><mo>=</mo><mi>F</mi><mrow><mo>(</mo><mfrac><mrow><mrow><mi>U</mi><mo>+</mo><mn>0.5</mn><mo>−</mo><mi>μ</mi></mrow></mrow><mrow><mi>s</mi></mrow></mfrac><mo>)</mo></mrow><mo>−</mo><mi>F</mi><mrow><mo>(</mo><mfrac><mrow><mrow><mi>L</mi><mo>−</mo><mn>0.5</mn><mo>−</mo><mi>μ</mi></mrow></mrow><mrow><mi>s</mi></mrow></mfrac><mo>)</mo></mrow></mrow></math></div>
+      <p class="sec-note"><var>F</var> is the cumulative Student’s t distribution with 6 degrees of freedom. Its tails are wider than a normal curve’s, so big misses are treated as less rare. <var>s</var> is set from the size of recent errors.</p>
+      <h3 class="eq-h">3. Blend it with the market price</h3>
+      <p class="sec-note">The market price <var>m</var> is also a probability estimate. A logistic regression combines the two:</p>
+      <div class="eq" tabindex="0" role="group" aria-label="Equation"><math display="block"><mrow><mspace width="0.17em"/><mi>ln</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mfrac><mrow><mi>p</mi></mrow><mrow><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mrow></mfrac><mo>=</mo><mi>α</mi><mo>+</mo><mi>β</mi><mspace width="0.17em"/><mi>ln</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mfrac><mrow><mi>m</mi></mrow><mrow><mrow><mn>1</mn><mo>−</mo><mi>m</mi></mrow></mrow></mfrac><mo>+</mo><mi>γ</mi><mspace width="0.17em"/><mi>ln</mi><mo>&#x2061;</mo><mspace width="0.17em"/><mfrac><mrow><mi>q</mi></mrow><mrow><mrow><mn>1</mn><mo>−</mo><mi>q</mi></mrow></mrow></mfrac></mrow></math></div>
+      <p class="sec-note"><var>p</var> is the final estimate. <var>α</var>, <var>β</var> and <var>γ</var> are refit each month on earlier days only, so the model never sees the answer in advance.</p>
+      <h3 class="eq-h">4. Decide whether to bet</h3>
+      <p class="sec-note">If the range is offered at price <var>A</var>, betting against it costs 1&nbsp;−&nbsp;<var>A</var> and pays $1 with probability 1&nbsp;−&nbsp;<var>p</var>. With no fee, the expected profit per contract is:</p>
+      <div class="eq" tabindex="0" role="group" aria-label="Equation"><math display="block"><mrow><mtext>edge</mtext><mo>=</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mo>−</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>A</mi><mo>)</mo></mrow><mo>=</mo><mi>A</mi><mo>−</mo><mi>p</mi><mo>&gt;</mo><mtext>$0.02</mtext></mrow></math></div>
+      <p class="sec-note">In the made-up example, <var>A</var> = 0.20 and <var>p</var> = 0.16, so the edge is $0.04 and the bot makes the offer.</p>
+      <h3 class="eq-h">5. Choose the bet size</h3>
+      <p class="sec-note">The live paper account uses a quarter of the Kelly formula, where <var>c</var> = 1&nbsp;−&nbsp;<var>A</var> is the cost of the bet:</p>
+      <div class="eq" tabindex="0" role="group" aria-label="Equation"><math display="block"><mrow><mi>f</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mrow><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></mrow><mo>−</mo><mi>c</mi></mrow></mrow><mrow><mrow><mn>1</mn><mo>−</mo><mi>c</mi></mrow></mrow></mfrac></mrow></math></div>
+      <p class="sec-note">In the example, <var>f</var> = ¼ × (0.84 − 0.80) / 0.20 = 5% of the account. The 2% cap then cuts it to 2%. The results on this page don’t use this step: they count every trade as one contract.</p>
+      <h3 class="eq-h">6. Test whether the result could be luck</h3>
+      <p class="sec-note">With profit <var>g</var><sub><var>d</var></sub> and stake <var>k</var><sub><var>d</var></sub> on each day <var>d</var>, the return <var>R</var> and its t-statistic are:</p>
+      <div class="eq" tabindex="0" role="group" aria-label="Equation"><math display="block"><mrow><mi>R</mi><mo>=</mo><mfrac><mrow><mrow><munder><mo>∑</mo><mi>d</mi></munder><msub><mi>g</mi><mrow><mi>d</mi></mrow></msub></mrow></mrow><mrow><mrow><munder><mo>∑</mo><mi>d</mi></munder><msub><mi>k</mi><mrow><mi>d</mi></mrow></msub></mrow></mrow></mfrac><mo>,</mo><mspace width="1.2em"/><mi>t</mi><mo>=</mo><mfrac><mrow><mi>R</mi></mrow><mrow><mtext>SE</mtext></mrow></mfrac><mo>,</mo><mspace width="1.2em"/><mtext>SE</mtext><mo>=</mo><mfrac><mrow><msqrt><mrow><munder><mo>∑</mo><mi>d</mi></munder><msup><mrow><mo>(</mo><msub><mi>g</mi><mrow><mi>d</mi></mrow></msub><mo>−</mo><mi>R</mi><msub><mi>k</mi><mrow><mi>d</mi></mrow></msub><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></msqrt></mrow><mrow><mrow><munder><mo>∑</mo><mi>d</mi></munder><msub><mi>k</mi><mrow><mi>d</mi></mrow></msub></mrow></mrow></mfrac></mrow></math></div>
+      <p class="sec-note">Trades are grouped by day because bets on the same day can win or lose together. For the final test, <var>R</var> = $43.40 / $3,376.60 = 1.29% and SE = 0.52%, so <var>t</var> = 2.47.</p>
     </section>
 
     <section id="learned" aria-labelledby="learn-h">

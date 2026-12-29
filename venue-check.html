@@ -20,8 +20,10 @@
     <nav aria-label="Main">
       <ul>
         <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="#how">How it works</a></li>
         <li><a href="#role">My role</a></li>
         <li><a href="#graphs">Graphs</a></li>
+        <li><a href="#math">Math</a></li>
         <li><a href="#learned">What I learned</a></li>
       </ul>
     </nav>
@@ -37,6 +39,18 @@
       <p class="lede">I like going to events and love how music sounds on big sound systems. I had seen a paid tool for this and decided to build my own.</p>
       <div class="actions"><a class="btn primary" href="https://venue-check.aeroeng.workers.dev" rel="noopener">Try it (laptop and headphones)</a></div>
     </div>
+
+    <section id="how" aria-labelledby="how-h">
+      <h2 id="how-h">How it works</h2>
+      <p class="sec-note">Every room has its own pattern of echoes. If you can predict that pattern, you can apply it to any song. The simulator builds the pattern from the room’s size, surfaces, speakers, crowd and your position, then plays the song through it.</p>
+      <ol class="pipeline">
+        <li><h3>Describe the room</h3><p>Treat it as a box with a length, width and height. Each surface absorbs a set share of the sound in nine frequency bands, from 63 Hz to 16 kHz. The crowd absorbs sound too.</p></li>
+        <li><h3>Trace the first echoes</h3><p>Find when each early echo arrives, how strong it is and where it comes from, for up to three bounces off the walls, floor and ceiling.</p></li>
+        <li><h3>Add the reverb</h3><p>After the first echoes, there are too many to follow one by one. Shaped noise stands in for them, fading at a rate calculated for each frequency band.</p></li>
+        <li><h3>Place it around your head</h3><p>With headphones on, each sound is filtered the way your head and ears would change it from that direction. This is binaural audio, and it uses the head responses built into the browser.</p></li>
+        <li><h3>Play the song through it</h3><p>Combine the song with the finished echo pattern. The pattern is recalculated when you move, turn or change the crowd.</p></li>
+      </ol>
+    </section>
 
     <section id="role" aria-labelledby="role-h">
       <h2 id="role-h">Who did what</h2>
@@ -87,6 +101,54 @@
         <img src="img/venue-check-clarity.webp" width="1000" height="1184" loading="lazy" style="max-width: min(100%, 620px)" alt="Top-down map of Knockdown Center. The brightest areas, where speaker sound is strongest against room sound, are just in front of the main speakers and the delay speakers. The darkest areas are beside the stage.">
         <figcaption>Knockdown Center with 2,600 people, seen from above: speaker sound compared with room sound at 1 kHz. Brighter is clearer. This is not the standard C50 or C80 clarity measure. The map is the simulator’s own drawing; the scale, axes and labels were added afterwards.</figcaption>
       </figure>
+    </section>
+
+    <section id="math" aria-labelledby="math-h">
+      <h2 id="math-h">The math</h2>
+      <p class="sec-note">The equations below run separately in each frequency band. The examples use the Knockdown Center model at 1 kHz with 2,600 people, the same case shown in the first graph.</p>
+      <h3 class="eq-h">1. Early echoes: mirror images of the speaker</h3>
+      <p class="sec-note">A sound that bounces off a flat wall travels the same distance as one coming straight from a mirror image of the speaker behind that wall. So each echo becomes a simple distance problem, known as the image-source method.</p>
+      <figure>
+        <svg class="chart" viewBox="0 0 440 385" style="max-width: 560px" role="img" aria-label="Top view of a room. A straight line runs from the speaker to the listener. A second path bounces off the side wall. Its length equals a straight line from a mirror image of the speaker on the other side of the wall."><rect x="0" y="162.5" width="440" height="222.5" fill="#f1f4f7"/><line x1="0.0" y1="162.5" x2="442.0" y2="162.5" stroke="#09090b" stroke-width="2.5"/><text x="8" y="154" text-anchor="start" font-size="16" fill="#09090b" font-weight="400">Side wall</text><line x1="71.5" y1="33.1" x2="177.7" y2="162.5" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5"/><line x1="71.5" y1="291.9" x2="177.7" y2="162.5" stroke="#f47230" stroke-width="2.5"/><line x1="177.7" y1="162.5" x2="331.5" y2="350.0" stroke="#f47230" stroke-width="2.5"/><line x1="71.5" y1="291.9" x2="331.5" y2="350.0" stroke="#2563eb" stroke-width="2.5"/><rect x="63.5" y="283.9" width="16" height="16" fill="#09090b"/><rect x="63.5" y="25.1" width="16" height="16" fill="#fff" stroke="#475569" stroke-width="2" stroke-dasharray="4 3"/><circle cx="331.5" cy="350.0" r="8" fill="#09090b"/><text x="90" y="35" text-anchor="start" font-size="16" fill="#09090b" font-weight="400">Mirror image of the speaker</text><text x="72" y="322" text-anchor="middle" font-size="16" fill="#09090b" font-weight="400">Speaker</text><text x="332" y="378" text-anchor="middle" font-size="16" fill="#09090b" font-weight="400">Listener</text><text x="176" y="358" text-anchor="middle" font-size="16" fill="#09090b" font-weight="600">Direct, 20.8 m</text><text x="266" y="238" text-anchor="start" font-size="16" fill="#09090b" font-weight="600">Echo, 32.5 m</text></svg>
+        <figcaption>One echo off the side wall, seen from above and drawn to scale. The distances also include the speaker’s height.</figcaption>
+      </figure>
+      <p class="sec-note">An image at distance <var>d</var> arrives at time <var>t</var> with amplitude <var>g</var>:</p>
+      <div class="eq" tabindex="0" role="group" aria-label="Equation"><math display="block"><mrow><mi>t</mi><mo>=</mo><mfrac><mrow><mi>d</mi></mrow><mrow><mi>c</mi></mrow></mfrac><mo>,</mo><mspace width="1.2em"/><mi>g</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>d</mi></mrow></mfrac><munder><mo>∏</mo><mi>k</mi></munder><msqrt><mrow><mn>1</mn><mo>−</mo><msub><mi>α</mi><mrow><mi>k</mi></mrow></msub></mrow></msqrt></mrow></math></div>
+      <p class="sec-note"><var>c</var> is 343 m/s, and <var>α</var><sub><var>k</var></sub> is the share of sound energy absorbed by each surface the echo hits. The simulator then adjusts <var>g</var> for speaker direction, air absorption and sound skimming over the crowd.</p>
+      <p class="sec-note"><strong>Example:</strong> for a listener 20 m back, the direct sound travels 20.8 m and arrives after 60.7 ms. The side-wall echo travels 32.5 m and arrives 34 ms later. The wall absorbs 4.9% of the energy, so distance and the wall together make the echo about 4 dB quieter than the direct sound.</p>
+      <h3 class="eq-h">2. Reverb time: the Eyring equation</h3>
+      <p class="sec-note">Reverb time <var>T</var> is how long the sound takes to fall by 60 dB:</p>
+      <div class="eq" tabindex="0" role="group" aria-label="Equation"><math display="block"><mrow><mi>T</mi><mo>=</mo><mfrac><mrow><mrow><mn>0.161</mn><mi>V</mi></mrow></mrow><mrow><mrow><mo>−</mo><mi>S</mi><mspace width="0.17em"/><mi>ln</mi><mo>&#x2061;</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mover accent="true"><mi>α</mi><mo>¯</mo></mover><mo>)</mo></mrow><mo>+</mo><mn>4</mn><mi>m</mi><mi>V</mi></mrow></mrow></mfrac><mo>,</mo><mspace width="1.2em"/><mover accent="true"><mi>α</mi><mo>¯</mo></mover><mo>=</mo><mfrac><mrow><mi>A</mi></mrow><mrow><mi>S</mi></mrow></mfrac></mrow></math></div>
+      <p class="sec-note"><var>V</var> is the room’s volume, <var>S</var> is its surface area, <var>A</var> is the total absorption and 4<var>m</var><var>V</var> is the sound lost to the air.</p>
+      <div class="table-scroll" style="max-width: 700px">
+        <table class="results">
+          <caption class="visually-hidden">Absorption in the Knockdown Center model at 1 kHz with 2,600 people</caption>
+          <thead><tr><th scope="col">Absorption at 1 kHz</th><th scope="col">m²</th></tr></thead>
+          <tbody>
+            <tr><td>Crowd: 2,600 people × 0.5 m² each</td><td class="num">1,300.0</td></tr>
+            <tr><td>Walls, ceiling and uncovered floor</td><td class="num">450.1</td></tr>
+            <tr><td>Allowance for fittings and other losses</td><td class="num">300.5</td></tr>
+            <tr><td><strong>Total, A</strong></td><td class="num"><strong>2,050.6</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sec-note"><strong>Example:</strong> the model room is 62 × 30 × 7 m, so <var>V</var> = 13,020 m³ and <var>S</var> = 5,008 m². The average absorption is 2,050.6 / 5,008 = 0.409, and the air adds 50.4 m². That gives <var>T</var> = 2,096 / (2,638 + 50.4) = <strong>0.78 s</strong>, the value on the graph.</p>
+      <p class="sec-note">The simpler Sabine equation gives 1.00 s with the same inputs. Eyring is usually the better choice for rooms that absorb a lot of sound, like this one with a crowd in it. Neither result has been checked against the real room.</p>
+      <h3 class="eq-h">3. Clarity: speaker sound against room sound</h3>
+      <p class="sec-note">Direct sound gets weaker with distance, while reverb stays more even across the room. The clarity map compares their energy:</p>
+      <div class="eq" tabindex="0" role="group" aria-label="Equation"><math display="block"><mrow><mtext>Clarity</mtext><mo>=</mo><mn>10</mn><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mspace width="0.17em"/><mfrac><mrow><mi>D</mi></mrow><mrow><mi>E</mi></mrow></mfrac><mo>,</mo><mspace width="1.2em"/><mi>D</mi><mo>=</mo><mfrac><mrow><mi>G</mi></mrow><mrow><msup><mi>r</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="1.2em"/><mi>E</mi><mo>=</mo><mfrac><mrow><mrow><mn>16</mn><mi>π</mi></mrow></mrow><mrow><mrow><mi>Q</mi><mi>R</mi></mrow></mrow></mfrac><msup><mi>e</mi><mrow><mrow><mo>−</mo><mn>0.04</mn><mi>r</mi><mo>/</mo><mi>T</mi></mrow></mrow></msup><mo>,</mo><mspace width="1.2em"/><mi>R</mi><mo>=</mo><mfrac><mrow><mrow><mi>S</mi><mover accent="true"><mi>α</mi><mo>¯</mo></mover></mrow></mrow><mrow><mrow><mn>1</mn><mo>−</mo><mover accent="true"><mi>α</mi><mo>¯</mo></mover></mrow></mrow></mfrac></mrow></math></div>
+      <p class="sec-note"><var>r</var> is the distance to the speaker, <var>G</var> is how directly the speaker points at you (1 if you are in its main beam), and <var>Q</var> is how tightly it focuses sound. <var>R</var> is the room constant: more absorption means less reverb. <var>D</var> and <var>E</var> are added up over all the speakers. At 0 dB, speaker and room are equally strong.</p>
+      <h3 class="eq-h">4. Applying it to the song: convolution</h3>
+      <p class="sec-note">The echoes and reverb form an impulse response <var>h</var>, the sound the room would make from a single click. Every sample of the song <var>x</var> sets off its own copy, and the copies add up:</p>
+      <div class="eq" tabindex="0" role="group" aria-label="Equation"><math display="block"><mrow><mi>y</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><mi>x</mi><mo stretchy="false">[</mo><mi>k</mi><mo stretchy="false">]</mo><mi>h</mi><mo stretchy="false">[</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false">]</mo></mrow></math></div>
+      <h3 class="eq-h">What the math leaves out</h3>
+      <ul class="limits">
+        <li>Balconies, pillars and curved walls are ignored, because every room is a box.</li>
+        <li>Standing waves in the bass and sound bending around objects are not modeled.</li>
+        <li>The absorption values for materials, people and fittings have no cited source.</li>
+        <li>Air absorption at 4 to 16 kHz is about 11 to 18% lower than the ISO 9613-1 formula gives.</li>
+        <li>Some rules are tuning, not textbook physics. For example, early echoes indoors are capped at 70% of the predicted reverb energy.</li>
+      </ul>
     </section>
 
     <section id="learned" aria-labelledby="learn-h">
