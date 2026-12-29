@@ -116,6 +116,15 @@ summary { cursor: pointer; padding: 14px 18px; font-weight: 600; min-height: 44p
 summary:hover { background: var(--surface); }
 pre { margin: 0; padding: 18px; overflow-x: auto; background: var(--code-bg); color: var(--code-text); font: 13px/1.55 var(--mono); }
 
+/* Charts */
+.chart { display: block; width: 100%; height: auto; font-family: var(--sans); }
+.chart-n { display: none; }
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 10px; padding: 0; font-size: 14.5px; }
+.legend li { display: inline-flex; align-items: center; gap: 8px; }
+.legend span { width: 14px; height: 4px; border-radius: 2px; }
+.card .thumb .chart { height: 100%; padding: 14px; }
+.card .direct { position: relative; z-index: 1; align-self: flex-start; font-weight: 600; font-size: 15px; padding: 8px 0 0; }
+
 /* Footer */
 footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: 14.5px; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
@@ -126,6 +135,8 @@ footer a { color: var(--muted); }
   *, *::before, *::after { transition: none !important; }
 }
 @media (max-width: 560px) {
+  .chart-w { display: none; }
+  .chart-n { display: block; }
   body { font-size: 16.5px; }
   .intro { padding: 48px 0 40px; }
   section { padding: 44px 0; }
